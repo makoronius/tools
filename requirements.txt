@@ -1,0 +1,4 @@
+# Requirements for GitLab MR Fetcher
+python-gitlab>=3.15.0
+openpyxl>=3.1.0
+python-dotenv>=1.0.0
