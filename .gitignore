@@ -55,3 +55,6 @@ logs/
 
 # OS
 Thumbs.db
+
+# Private documentation and notes
+private/

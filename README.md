@@ -1,49 +1,64 @@
-# GitLab Merge Request Fetcher
+# Python Developer Tools
 
-A standalone command-line tool to fetch GitLab merge requests and export them to Excel with enhanced security and compliance features.
+A collection of Python utilities for developer productivity and GitLab workflows.
 
-## Features
+## Tools
 
-- Fetch merge requests from specific repositories or entire GitLab groups
-- Filter by date range (created and merged dates)
-- Filter by target branch (supports wildcards like `release/*`)
+### 1. GitLab Merge Request Fetcher (`gitlab_mr_fetcher.py`)
+
+Fetch GitLab merge requests and export them to Excel with enhanced security and compliance features.
+
+**Key Features:**
+- Fetch MRs from specific repositories or entire GitLab groups
+- Filter by date range and target branch (supports wildcards like `release/*`)
 - Per-repository branch filtering for granular control
-- **JSON Export**: Export raw and filtered MR data to JSON for further processing
-- **Security & Compliance Features:**
-  - Persistent file logging with automatic rotation
-  - Sensitive data masking in logs (tokens, passwords)
-  - Input validation and sanitization
-  - URL scheme validation (HTTPS enforcement)
-  - Audit trail generation
-  - Path traversal protection
-- Export results to formatted Excel file with:
-  - Repository name
-  - MR ID
-  - MR URL (clickable)
-  - Title
-  - Author
-  - Created date
-  - Merged date
-  - Target branch
-  - Source branch
+- JSON export for raw and filtered MR data
+- Security features: sensitive data masking, input validation, HTTPS enforcement
+- Persistent file logging with automatic rotation
+- Audit trail generation
+- Export to formatted Excel with clickable URLs
+
+### 2. Print Source to PDF (`print_source_to_pdf.py`)
+
+Export Python source code to beautifully formatted PDF with syntax highlighting.
+
+**Key Features:**
+- Pygments syntax highlighting with customizable color schemes
+- Line numbers and continuation marks for wrapped lines
+- Token-aware wrapping (preserves syntax coloring across line breaks)
+- Cross-platform monospace font detection (Consolas/Menlo/DejaVu/Courier)
+- Proper indentation and tab handling
+- Professional formatting with headers and page breaks
 
 ## Installation
 
-Install required dependencies:
+Install all required dependencies:
 
 ```bash
+pip install -r requirements.txt
+```
+
+Or install dependencies for specific tools:
+
+```bash
+# For GitLab MR Fetcher
 pip install python-gitlab openpyxl python-dotenv
+
+# For Print Source to PDF
+pip install reportlab pygments
 ```
 
 ## Usage
 
-### Basic Syntax
+### GitLab Merge Request Fetcher
+
+#### Basic Syntax
 
 ```bash
 python gitlab_mr_fetcher.py --url <GITLAB_URL> --token <TOKEN> --output <OUTPUT_FILE> [OPTIONS]
 ```
 
-### Required Arguments
+#### Required Arguments
 
 - `--url`: GitLab instance URL (e.g., `https://gitlab.example.com`)
 - `--token`: GitLab API token with `read_api` permissions
@@ -373,3 +388,64 @@ See `.env.example` for comprehensive documentation and examples.
 - Per-repository branch filters: Use `repo:branch1,branch2` syntax
 - Large repositories may take time to fetch all MRs (progress is logged)
 - Log files are automatically rotated when they reach 10MB
+
+---
+
+### Print Source to PDF
+
+#### Basic Syntax
+
+```bash
+python print_source_to_pdf.py [input.py] [output.pdf]
+```
+
+#### Arguments
+
+- `input.py`: Python source file to convert (optional, defaults to `gitlab_mr_fetcher.py`)
+- `output.pdf`: Output PDF file path (optional, defaults to `<input>.pdf`)
+
+#### Examples
+
+1. **Convert with default settings**
+
+```bash
+python print_source_to_pdf.py my_script.py my_script.pdf
+```
+
+2. **Use default output filename**
+
+```bash
+python print_source_to_pdf.py my_script.py
+# Creates my_script.pdf
+```
+
+3. **Use defaults (converts gitlab_mr_fetcher.py)**
+
+```bash
+python print_source_to_pdf.py
+# Creates gitlab_mr_fetcher.pdf
+```
+
+#### Features
+
+- **Syntax Highlighting**: Full Pygments support with color-coded tokens
+  - Keywords (blue)
+  - Functions (green)
+  - Classes (dark blue)
+  - Strings (brown)
+  - Comments (gray)
+  - Numbers (red)
+
+- **Smart Formatting**:
+  - Line numbers in gutter
+  - Continuation marks (`>`) for wrapped lines
+  - Tab expansion (4 spaces)
+  - Automatic page breaks
+  - Professional headers on each page
+
+- **Cross-Platform**: Automatically detects and uses system monospace fonts:
+  - Windows: Consolas, Courier New, Lucida Console
+  - macOS: Menlo, Courier New
+  - Linux: DejaVu Sans Mono, Liberation Mono
+
+---
